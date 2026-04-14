@@ -1,0 +1,103 @@
+/* css/variables.css — Дизайн-система ГБУ РО «Агентство жилищных программ» */
+
+:root {
+  /* ══════════════ Основные цвета ══════════════ */
+  --color-primary: #033B6E;
+  --color-primary-dark: #022A50;
+  --color-primary-light: #0A5A9E;
+  --color-secondary: #0C7BBF;
+  --color-accent: #1565C0;
+
+  /* ══════════════ Акцентные цвета карточек ══════════════ */
+  --color-card-subsidy: #033B6E;
+  --color-card-mortgage: #1565C0;
+  --color-card-land: #10B981;
+  --color-card-baby: #F59E0B;
+  --color-card-family: #EC4899;
+  --color-card-support: #0EA5E9;
+
+  /* ══════════════ Фоны ══════════════ */
+  --bg-base: #021B34;
+  --bg-surface: #032D55;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-light: #F0F4FF;
+  --bg-white: #FFFFFF;
+
+  /* ══════════════ Текст ══════════════ */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-dark: #0F172A;
+  --text-muted: #64748B;
+
+  /* ══════════════ Glass ══════════════ */
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  /* ══════════════ Glass (light) ══════════════ */
+  --glass-light-bg: rgba(255, 255, 255, 0.65);
+  --glass-light-border: rgba(255, 255, 255, 0.5);
+  --glass-light-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  /* ══════════════ Геометрия ══════════════ */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* ══════════════ Тени ══════════════ */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+
+  /* ══════════════ Типографика ══════════════ */
+  --font-family: 'Golos Text', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-base: 1rem;    /* 16px */
+  --font-size-md: 1.125rem;  /* 18px */
+  --font-size-lg: 1.25rem;   /* 20px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --font-size-2xl: 2rem;     /* 32px */
+  --font-size-3xl: 2.5rem;   /* 40px */
+  --font-size-4xl: 3.5rem;   /* 56px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+
+  /* ══════════════ Spacing ══════════════ */
+  --space-xs: 0.25rem;  /* 4px */
+  --space-sm: 0.5rem;   /* 8px */
+  --space-md: 1rem;     /* 16px */
+  --space-lg: 1.5rem;   /* 24px */
+  --space-xl: 2rem;     /* 32px */
+  --space-2xl: 3rem;    /* 48px */
+  --space-3xl: 4rem;    /* 64px */
+  --space-4xl: 6rem;    /* 96px */
+
+  /* ══════════════ Layout ══════════════ */
+  --container-max: 1280px;
+  --container-padding: 1.5rem;
+  --header-height: 100px;
+  --topbar-height: 48px;
+
+  /* ══════════════ Transitions ══════════════ */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ══════════════ Z-индексы ══════════════ */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-cookie: 500;
+}

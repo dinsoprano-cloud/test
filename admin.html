@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в панель управления — ГБУ РО «Агентство жилищных программ»</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="./logos/logo.svg">
+  <link rel="apple-touch-icon" href="./logos/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/glassmorphism.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-page__blobs" aria-hidden="true">
+      <div class="hero__blob hero__blob--1"></div>
+      <div class="hero__blob hero__blob--2"></div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-card__logo">
+        <div class="login-card__logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="login-card__logo-text">ГБУ РО «Агентство жилищных программ»</span>
+      </div>
+      <h1 class="login-card__title">Панель управления</h1>
+      <p class="login-card__subtitle">Введите логин и пароль для входа</p>
+
+      <div class="login-error" id="login-error"></div>
+
+      <form class="login-form" id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-username">Логин</label>
+          <input class="form-input" type="text" id="login-username" name="username" required placeholder="Введите логин" autocomplete="username" autofocus>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Пароль</label>
+          <input class="form-input" type="password" id="login-password" name="password" required placeholder="Введите пароль" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; margin-top: var(--space-sm);">
+          Войти
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </form>
+
+      <p style="text-align: center; margin-top: var(--space-lg); font-size: var(--font-size-sm);">
+        <a href="./" style="color: var(--text-secondary); text-decoration: none;">← Вернуться на сайт</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="./js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initLoginPage);
+  </script>
+</body>
+</html>

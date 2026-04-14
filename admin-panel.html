@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Управление новостями — ГБУ РО «Агентство жилищных программ»</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="./logos/logo.svg">
+  <link rel="apple-touch-icon" href="./logos/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Admin Header -->
+    <header class="admin-header">
+      <div class="container">
+        <div class="admin-header__left">
+          <a href="./" class="admin-header__logo">
+            <div class="admin-header__logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <span class="admin-header__logo-text">ГБУ РО «Агентство жилищных программ»</span>
+          </a>
+          <span class="admin-header__badge">Панель управления</span>
+        </div>
+        <div class="admin-header__right">
+          <a href="./" class="admin-header__link" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Сайт
+          </a>
+          <button class="admin-header__link" id="logout-btn" type="button" style="border:none;background:none;cursor:pointer;font-family:inherit;font-size:inherit;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Выйти
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="admin-content">
+      <div class="container">
+        <div class="admin-content__header">
+          <h1 class="admin-content__title">Управление новостями</h1>
+          <button class="btn btn--primary" id="add-news-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Добавить новость
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-card__number" id="total-count">0</div>
+            <div class="admin-stat-card__label">Всего</div>
+          </div>
+          <div class="admin-stat-card admin-stat-card--published">
+            <div class="admin-stat-card__number" id="published-count">0</div>
+            <div class="admin-stat-card__label">Опубликовано</div>
+          </div>
+          <div class="admin-stat-card admin-stat-card--draft">
+            <div class="admin-stat-card__number" id="draft-count">0</div>
+            <div class="admin-stat-card__label">Черновики</div>
+          </div>
+        </div>
+
+        <!-- News List -->
+        <div class="admin-news-list" id="admin-news-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="admin-modal" id="news-modal" role="dialog" aria-modal="true">
+    <div class="admin-modal__content">
+      <div class="admin-modal__header">
+        <h2 class="admin-modal__title" id="modal-title">Добавить новость</h2>
+        <button class="admin-modal__close" id="close-modal" title="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="admin-modal__body">
+        <form id="news-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="news-title">Заголовок новости *</label>
+            <input class="form-input" type="text" id="news-title" required placeholder="Введите заголовок">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="news-description">Описание *</label>
+            <textarea class="form-input form-input--textarea" id="news-description" required placeholder="Текст новости..." rows="5"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="news-date">Дата публикации</label>
+            <input class="form-input" type="date" id="news-date">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Изображение</label>
+            <div class="image-upload-area">
+              <label class="image-upload-label" for="news-image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span><strong>Нажмите для загрузки</strong> или перетащите изображение</span>
+                <span style="font-size: 12px; color: var(--text-muted); opacity: 0.7;">JPG, PNG, WebP — до 5 МБ</span>
+              </label>
+              <input type="file" class="image-upload-input" id="news-image" accept="image/*">
+            </div>
+            <div class="image-preview" id="image-preview"></div>
+            <button type="button" class="btn btn--danger btn--sm" id="remove-image" style="display:none; margin-top: var(--space-sm);">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Удалить фото
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-modal__footer">
+        <button type="button" class="btn btn--secondary" id="save-draft-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Сохранить черновик
+        </button>
+        <button type="button" class="btn btn--primary" id="publish-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Опубликовать на сайте
+        </button>
+        <button type="button" class="btn btn--max" id="publish-max-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Опубликовать в Макс
+        </button>
+      </div>
+
+      <button type="button" class="btn btn--secondary btn--sm" id="cancel-btn" style="width: 100%; border-radius: 0 0 var(--radius-lg) var(--radius-lg); border-top: 1px solid rgba(0,0,0,0.06);">Отмена</button>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="admin-notification" id="notification"></div>
+
+  <script src="./js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initAdminPanel);
+  </script>
+</body>
+</html>

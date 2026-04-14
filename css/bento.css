@@ -1,0 +1,144 @@
+/* css/bento.css — Bento-сетки */
+
+/* ══════════════ Bento Grid — Услуги ══════════════ */
+.bento {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+}
+
+.bento__item {
+  position: relative;
+  padding: var(--space-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.bento__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.bento__item:hover::before {
+  opacity: 1;
+}
+
+.bento__item:hover {
+  border-color: var(--bento-accent, var(--color-primary));
+}
+
+/* Акцентные границы по цвету карточки */
+.bento__item--subsidy { --bento-accent: var(--color-card-subsidy); }
+.bento__item--mortgage { --bento-accent: var(--color-card-mortgage); }
+.bento__item--land { --bento-accent: var(--color-card-land); }
+.bento__item--baby { --bento-accent: var(--color-card-baby); }
+.bento__item--family { --bento-accent: var(--color-card-family); }
+.bento__item--support { --bento-accent: var(--color-card-support); }
+
+.bento__item::before {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--bento-accent, var(--color-primary)) 12%, transparent),
+    transparent 60%
+  );
+}
+
+.bento__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: var(--space-md);
+  flex-shrink: 0;
+}
+
+.bento__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  color: var(--bento-accent, var(--color-primary-light));
+}
+
+.bento__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-sm);
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.bento__desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.bento__arrow {
+  position: absolute;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  transition: background var(--transition-base), 
+              color var(--transition-base), 
+              transform var(--transition-base);
+  font-size: var(--font-size-md);
+}
+
+.bento__item:hover .bento__arrow {
+  background: var(--bento-accent, var(--color-primary));
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+/* ══════════════ Desktop bento grid ══════════════ */
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .bento__item--lg {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bento__item--lg {
+    grid-column: span 2;
+  }
+
+  .bento__item {
+    min-height: 240px;
+    padding: var(--space-xl);
+  }
+
+  .bento__title {
+    font-size: var(--font-size-lg);
+  }
+}

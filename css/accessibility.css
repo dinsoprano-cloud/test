@@ -1,0 +1,265 @@
+/* css/accessibility.css — Версия для слабовидящих */
+
+/* Высококонтрастный режим — активируется через .a11y-mode на <html> */
+
+.a11y-mode,
+.a11y-mode body {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Все текстовые элементы */
+.a11y-mode * {
+  font-family: var(--font-family) !important;
+  letter-spacing: 0 !important;
+}
+
+.a11y-mode body {
+  font-size: 120% !important;
+  line-height: 1.8 !important;
+}
+
+/* Фоны */
+.a11y-mode .hero,
+.a11y-mode .section--dark,
+.a11y-mode .footer,
+.a11y-mode .topbar,
+.a11y-mode .page-header,
+.a11y-mode .mobile-nav {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+.a11y-mode .section--light,
+.a11y-mode .section--white {
+  background: #FFFFFF !important;
+}
+
+/* Текст */
+.a11y-mode p,
+.a11y-mode span,
+.a11y-mode h1, .a11y-mode h2, .a11y-mode h3,
+.a11y-mode h4, .a11y-mode h5, .a11y-mode h6,
+.a11y-mode .hero__title,
+.a11y-mode .hero__subtitle,
+.a11y-mode .text-gradient,
+.a11y-mode .hero__stat-number,
+.a11y-mode .hero__stat-label,
+.a11y-mode .footer__copy,
+.a11y-mode .footer__desc,
+.a11y-mode .footer__col-title,
+.a11y-mode .footer__col-link,
+.a11y-mode .topbar__phone,
+.a11y-mode .bento__title,
+.a11y-mode .bento__desc,
+.a11y-mode .news-card__title,
+.a11y-mode .faq-item__question,
+.a11y-mode .faq-item__answer-inner,
+.a11y-mode .mobile-nav__link,
+.a11y-mode .mobile-nav__sub-link {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: none !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+}
+
+.a11y-mode .text-secondary,
+.a11y-mode .text-muted {
+  color: #333333 !important;
+}
+
+/* Ссылки */
+.a11y-mode a {
+  color: #0000EE !important;
+  text-decoration: underline !important;
+}
+
+.a11y-mode a:visited {
+  color: #551A8B !important;
+}
+
+/* Кнопки */
+.a11y-mode .btn {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+.a11y-mode .btn:hover,
+.a11y-mode .btn:focus {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+/* Карточки и блоки */
+.a11y-mode .glass,
+.a11y-mode .glass-card,
+.a11y-mode .glass-badge,
+.a11y-mode .glass-stats,
+.a11y-mode .glass-nav,
+.a11y-mode .glass-dropdown,
+.a11y-mode .glass--light,
+.a11y-mode .glass-overlay,
+.a11y-mode .bento__item,
+.a11y-mode .news-card,
+.a11y-mode .quick-action,
+.a11y-mode .partner-card,
+.a11y-mode .contact-card,
+.a11y-mode .faq-item,
+.a11y-mode .doc-item,
+.a11y-mode .cookie-banner {
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Отключение glass */
+.a11y-mode [class*="glass"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Отключение всех анимаций */
+.a11y-mode *,
+.a11y-mode *::before,
+.a11y-mode *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Формы */
+.a11y-mode .form-input,
+.a11y-mode .form-select {
+  border: 2px solid #000000 !important;
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Навигация */
+.a11y-mode .nav__link {
+  color: #000000 !important;
+  text-decoration: underline !important;
+}
+
+.a11y-mode .nav__link::after {
+  display: none !important;
+}
+
+.a11y-mode .header {
+  border-bottom: 2px solid #000000 !important;
+}
+
+/* Topbar */
+.a11y-mode .topbar {
+  border-bottom: 2px solid #000000 !important;
+}
+
+.a11y-mode .topbar__social-link {
+  border: 2px solid #000000 !important;
+  background: #FFFFFF !important;
+}
+
+/* Footer */
+.a11y-mode .footer {
+  border-top: 2px solid #000000 !important;
+}
+
+.a11y-mode .footer__bottom {
+  border-top: 2px solid #000000 !important;
+}
+
+.a11y-mode .footer__bottom-social-link {
+  border: 2px solid #000000 !important;
+  background: #FFFFFF !important;
+}
+
+/* Иконки */
+.a11y-mode svg {
+  color: #000000 !important;
+  fill: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Героические блобы */
+.a11y-mode .hero__blob,
+.a11y-mode .hero__blobs,
+.a11y-mode .page-header__blobs {
+  display: none !important;
+}
+
+/* Бейдж */
+.a11y-mode .glass-badge__dot {
+  background: #000000 !important;
+}
+
+/* Cookie banner a11y */
+.a11y-mode .cookie-banner {
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+  transform: none !important;
+}
+
+/* Focus indicators enhanced */
+.a11y-mode :focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 4px !important;
+}
+
+/* Скрытие декоративных элементов */
+.a11y-mode .section__title::after {
+  display: none !important;
+}
+
+/* Bento arrow */
+.a11y-mode .bento__arrow {
+  border: 2px solid #000000 !important;
+  background: #FFFFFF !important;
+}
+
+/* Icon containers */
+.a11y-mode .bento__icon,
+.a11y-mode .quick-action__icon,
+.a11y-mode .contact-card__icon,
+.a11y-mode .doc-item__icon {
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+
+/* Logo */
+.a11y-mode .header__logo-icon,
+.a11y-mode .footer__logo-icon {
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+
+.a11y-mode .header__logo-name {
+  color: #000000 !important;
+}
+
+/* Date badge */
+.a11y-mode .news-card__date {
+  background: #FFFFFF !important;
+  border: 1px solid #000000 !important;
+  color: #000000 !important;
+}
+
+/* Map */
+.a11y-mode .map-container {
+  border: 2px solid #000000 !important;
+}
+
+/* Gosuslugi banner */
+.a11y-mode .footer__gosuslugi {
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
